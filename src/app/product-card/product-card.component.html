@@ -1,0 +1,22 @@
+<article class="product-card">
+  <div class="product-image-wrap">
+    <div class="product-image-inner">
+      <img class="product-image" [src]="product.image" [alt]="product.name" />
+    </div>
+  </div>
+
+  <div class="product-info">
+    <h2 class="product-name">{{ product.name }}</h2>
+    <p class="product-price">P{{ product.price }}</p>
+    <p class="product-stock">Stock: {{ product.stock }}</p>
+  </div>
+
+  <button
+    type="button"
+    (click)="addToCart()"
+    [disabled]="product.stock === 0"
+    class="add-btn"
+  >
+    {{ product.stock > 0 ? 'Add to Cart' : 'Unavailable' }}
+  </button>
+</article>
